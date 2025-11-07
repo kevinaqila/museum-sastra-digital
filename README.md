@@ -270,6 +270,20 @@ MadingDigital/
 
 ## 🔐 Konfigurasi Keamanan
 
+### ⚠️ Note on Firebase Configuration
+
+**Firebase API keys are safe to commit to public repositories.** Unlike traditional API keys, Firebase API keys are not secrets and are designed to be included in client-side code. 
+
+**Security is enforced through:**
+- ✅ **Firestore Security Rules** - Controls database access
+- ✅ **Storage Security Rules** - Controls file upload/download  
+- ✅ **Firebase Authentication** - Admin-only operations
+- ✅ **Budget Alerts** - Prevents cost overrun
+
+Read more: [Firebase API Keys Documentation](https://firebase.google.com/docs/projects/api-keys)
+
+---
+
 ### Firestore Security Rules
 
 ```javascript
