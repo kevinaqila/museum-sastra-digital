@@ -1,0 +1,19 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "karyaSiswa",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "tipe",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "dibuatPada",
+          "order": "DESCENDING"
+        }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}

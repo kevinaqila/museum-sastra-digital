@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Admin Mading Digital</title>
+    
+    <meta name="description" content="Panel admin untuk mengelola konten Museum Sastra Digital SMP Negeri 25 Surabaya.">
+    <meta name="robots" content="noindex, nofollow">
+    
+    <link rel="icon" type="image/png" href="assets/images/logo-smpn25.png">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="assets/css/admin.css" rel="stylesheet">
+</head>
+
+<body class="bg-light">
+
+    <div id="login-container" class="login-wrapper">
+        <div class="card">
+            <div class="card-body p-4 p-md-5">
+                <div class="text-center mb-4">
+                    <img src="assets/images/logo-smpn25.png" alt="Logo SMPN 25" class="login-logo">
+                </div>
+                <h3 class="card-title text-center mb-4">Admin Login</h3>
+                <form id="login-form">
+                    <div class="mb-3">
+                        <label for="login-email" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="login-email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="login-password" class="form-label">Password</label>
+                        <div class="password-wrapper position-relative">
+                            <input type="password" class="form-control" id="login-password" required>
+                            <button type="button" class="btn-toggle-password" id="toggle-password" tabindex="-1" aria-label="Toggle password visibility">
+                                <i class="bi bi-eye-fill"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="d-grid mt-4">
+                        <button type="submit" class="btn btn-primary" id="login-button">Login</button>
+                    </div>
+                </form>
+                <div id="login-error" class="alert alert-danger mt-3 d-none">
+                    Email atau Password salah!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-dashboard" class="d-none">
+
+        <header class="admin-header">
+            <button class="btn btn-outline-secondary d-md-none me-3" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-controls="adminSidebar">
+                &#9776;
+            </button>
+            <img src="assets/images/logo-smpn25.png" alt="Logo" class="me-2 admin-header-logo">
+            <h2 class="flex-grow-1">Museum Sastra Digital</h2>
+            <div class="dropdown">
+                <a href="#" class="btn dropdown-toggle admin-profile-btn" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="bi bi-person-circle me-1"></i> Admin
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+
+                    <li>
+                        <a class="dropdown-item text-danger" href="#" id="logout-button">
+                            <i class="bi bi-box-arrow-right me-2"></i> Logout
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </header>
+
+        <div class="container-fluid">
+            <div class="row">
+
+                <nav class="col-md-3 col-lg-2 d-none d-md-block sidebar-nav">
+                    <div class="position-sticky pt-3">
+                        <ul class="nav nav-pills flex-column" id="adminTabDesktop" role="tablist">
+                            <li class="nav-heading">Menu Utama</li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link active" id="dashboard-tab-desktop" data-bs-toggle="tab" href="#dashboard-tab-pane" role="tab"><i class="bi bi-house-door-fill me-2"></i>Dashboard Utama</a>
+                            </li>
+                            <li class="nav-heading">Manajemen Konten</li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="karya-tab-desktop" data-bs-toggle="tab" href="#karya-tab-pane" role="tab"><i class="bi bi-pencil-fill me-2"></i>Karya Siswa</a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="bio-tab-desktop" data-bs-toggle="tab" href="#bio-tab-pane" role="tab"><i class="bi bi-person-fill me-2"></i>Biografi</a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="resensi-tab-desktop" data-bs-toggle="tab" href="#resensi-tab-pane" role="tab"><i class="bi bi-book-fill me-2"></i>Resensi</a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="kutipan-tab-desktop" data-bs-toggle="tab" href="#kutipan-tab-pane" role="tab"><i class="bi bi-quote me-2"></i>Kutipan</a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="info-tab-desktop" data-bs-toggle="tab" href="#info-tab-pane" role="tab"><i class="bi bi-info-circle-fill me-2"></i>Info Sastra</a>
+                            </li>
+                            <li class="nav-heading">Moderasi</li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="diskusi-tab-desktop" data-bs-toggle="tab" href="#diskusi-tab-pane" role="tab"><i class="bi bi-chat-left-dots-fill me-2"></i>Pojok Diskusi</a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <nav class="offcanvas offcanvas-start d-md-none" tabindex="-1" id="adminSidebar" aria-labelledby="adminSidebarLabel">
+                    <div class="offcanvas-header">
+                        <h5 class="offcanvas-title" id="adminSidebarLabel">Menu Navigasi</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                    </div>
+                    <div class="offcanvas-body">
+                        <ul class="nav nav-pills flex-column" id="adminTabMobile" role="tablist">
+                            <li class="nav-heading">Menu Utama</li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link active" id="dashboard-tab-mobile" data-bs-toggle="tab" href="#dashboard-tab-pane" role="tab" data-bs-dismiss="offcanvas"><i class="bi bi-house-door-fill me-2"></i>Dashboard Utama</a>
+                            </li>
+                            <li class="nav-heading">Manajemen Konten</li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="karya-tab-mobile" data-bs-toggle="tab" href="#karya-tab-pane" role="tab" data-bs-dismiss="offcanvas"><i class="bi bi-pencil-fill me-2"></i>Karya Siswa</a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="bio-tab-mobile" data-bs-toggle="tab" href="#bio-tab-pane" role="tab" data-bs-dismiss="offcanvas"><i class="bi bi-person-fill me-2"></i>Biografi</a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="resensi-tab-mobile" data-bs-toggle="tab" href="#resensi-tab-pane" role="tab" data-bs-dismiss="offcanvas"><i class="bi bi-book-fill me-2"></i>Resensi</a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="kutipan-tab-mobile" data-bs-toggle="tab" href="#kutipan-tab-pane" role="tab" data-bs-dismiss="offcanvas"><i class="bi bi-quote me-2"></i>Kutipan</a>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="info-tab-mobile" data-bs-toggle="tab" href="#info-tab-pane" role="tab" data-bs-dismiss="offcanvas"><i class="bi bi-info-circle-fill me-2"></i>Info Sastra</a>
+                            </li>
+                            <li class="nav-heading">Moderasi</li>
+                            <li class="nav-item" role="presentation">
+                                <a class="nav-link" id="diskusi-tab-mobile" data-bs-toggle="tab" href="#diskusi-tab-pane" role="tab" data-bs-dismiss="offcanvas"><i class="bi bi-chat-left-dots-fill me-2"></i>Pojok Diskusi</a>
+                            </li>
+                        </ul>
+                    </div>
+                </nav>
+
+                <main class="col-md-9 ms-md-auto col-lg-10 px-md-4">
+                    <div class="pt-3 pb-1 mb-1">
+                        <p class="lead text-muted">Selamat datang, Admin! Di sini Anda bisa menambah, mengedit, dan menghapus konten.</p>
+                    </div>
+
+                    <div class="tab-content" id="adminTabContent">
+
+                        <div class="tab-pane fade show active" id="dashboard-tab-pane" role="tabpanel">
+                            <div class="quick-actions mb-4">
+                                <button class="btn btn-primary" data-tab-target="karya-tab-desktop">
+                                    + Tambah Karya Siswa
+                                </button>
+                                <button class="btn btn-primary" data-tab-target="bio-tab-desktop">
+                                    + Tambah Biografi
+                                </button>
+                                <button class="btn btn-primary" data-tab-target="resensi-tab-desktop">
+                                    + Tambah Resensi
+                                </button>
+                            </div>
+
+                            <h3>Manajemen Konten</h3>
+                            <div class="row">
+                                <div class="col-lg-3 col-md-6 mb-4">
+                                    <div class="card stat-card shadow-sm">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Karya Siswa</h5>
+                                            <p class="card-text display-4" id="stat-karya">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 mb-4">
+                                    <div class="card stat-card shadow-sm">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Biografi Penulis</h5>
+                                            <p class="card-text display-4" id="stat-biografi">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 mb-4">
+                                    <div class="card stat-card shadow-sm">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Resensi Buku</h5>
+                                            <p class="card-text display-4" id="stat-resensi">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 mb-4">
+                                    <div class="card stat-card shadow-sm">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Kutipan</h5>
+                                            <p class="card-text display-4" id="stat-kutipan">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 mb-4">
+                                    <div class="card stat-card shadow-sm">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Info Sastra</h5>
+                                            <p class="card-text display-4" id="stat-info">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 mb-4">
+                                    <div class="card stat-card shadow-sm">
+                                        <div class="card-body">
+                                            <h5 class="card-title">Pojok Diskusi</h5>
+                                            <p class="card-text display-4" id="stat-diskusi">0</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <h3 class="mt-4 ms-2">Aktivitas Terbaru</h3>
+                            <div class="row">
+                                <div class="col-lg-7">
+                                    <div class="card my-4 shadow-sm">
+                                        <div class="card-header d-flex justify-content-between align-items-center">
+                                            <h5>Pojok Diskusi Terbaru</h5>
+                                            <button onclick="document.getElementById('diskusi-tab-desktop').click();" class="btn btn-sm btn-outline-primary">Lihat Semua</button>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="dashboard-diskusi-list" class="list-group"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-5">
+                                    <div class="card my-4 shadow-sm">
+                                        <div class="card-header">
+                                            <h5>Konten Terbaru Dibuat</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="dashboard-konten-list" class="list-group">
+                                                <p class="text-muted p-3">Memuat konten terbaru...</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="karya-tab-pane" role="tabpanel">
+                            <div class="row">
+                                <div class="col-lg-5">
+                                    <div class="card my-4">
+                                        <div class="card-header">
+                                            <h5>Tambah Karya Siswa Baru</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <form id="form-karya">
+                                                <div class="mb-3">
+                                                    <label for="karya-judul" class="form-label">Judul Karya</label>
+                                                    <input type="text" class="form-control" id="karya-judul" required>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-md-7 mb-3">
+                                                        <label for="karya-penulis" class="form-label">Nama Siswa</label>
+                                                        <input type="text" class="form-control" id="karya-penulis" required>
+                                                    </div>
+                                                    <div class="col-md-5 mb-3">
+                                                        <label for="karya-kelas" class="form-label">Kelas</label>
+                                                        <input type="text" class="form-control" id="karya-kelas" placeholder="9A, 8B, dll" required>
+                                                    </div>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="karya-tipe" class="form-label">Tipe Karya</label>
+                                                    <select class="form-select" id="karya-tipe" required>
+                                                        <option value="">-- Pilih Tipe --</option>
+                                                         <option value="Pantun">Pantun</option>
+                                                                            <option value="Puisi">Puisi</option>
+                                                                            <option value="Cerpen">Cerpen</option>
+                                                                        </select>
+        
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="karya-teks" class="form-label">Isi Karya</label>
+                                                    <textarea class="form-control" id="karya-teks" rows="6" required></textarea>
+                                                </div>
+                                                <button type="submit" class="btn btn-primary w-100" id="submit-karya">Simpan Karya</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-7">
+                                    <div class="card my-4">
+                                        <div class="card-header">
+                                            <h5>Daftar Karya Siswa</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="daftar-karya-container" class="list-group"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="bio-tab-pane" role="tabpanel">
+                            <div class="row">
+                                <div class="col-lg-5">
+                                    <div class="card my-4">
+                                        <div class="card-header">
+                                            <h5>Tambah Biografi Baru</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <form id="form-biografi">
+                                                <div class="mb-3">
+                                                    <label for="bio-nama" class="form-label">Nama Penulis</label>
+                                                    <input type="text" class="form-control" id="bio-nama" required>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="bio-lahir" class="form-label">Tanggal Lahir</label>
+                                                        <input type="text" class="form-control" id="bio-lahir">
+                                                    </div>
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="bio-wafat" class="form-label">Tanggal Wafat</label>
+                                                        <input type="text" class="form-control" id="bio-wafat" placeholder="Kosongkan jika masih hidup">
+                                                    </div>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="bio-era" class="form-label">Era</label>
+                                                    <input type="text" class="form-control" id="bio-era" placeholder="Kemerdekaan, dll.">
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="bio-deskripsi-pendek" class="form-label">Deskripsi Pendek (Preview)</label>
+                                                    <textarea class="form-control" id="bio-deskripsi-pendek" rows="3" required></textarea>
+                                                    <small class="text-muted">Akan ditampilkan di halaman utama dan preview (maksimal 200 karakter)</small>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="bio-deskripsi" class="form-label">Biografi Lengkap</label>
+                                                    <textarea class="form-control" id="bio-deskripsi" rows="6" required></textarea>
+                                                    <small class="text-muted">Biografi lengkap penulis, riwayat hidup, latar belakang, dll.</small>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="bio-karya" class="form-label">Karya-Karya Terkenal</label>
+                                                    <textarea class="form-control" id="bio-karya" rows="4"></textarea>
+                                                    <small class="text-muted">Daftar karya-karya terkenal penulis. Pisahkan dengan enter untuk setiap karya.
+</small>
+                                                    <br><small class="text-muted">Contoh:
+</small>
+                                                    <br><small class="text-muted">- Aku (1943)
+</small>
+                                                    <br><small class="text-muted">- Krawang-Bekasi (1948)
+</small>
+                                                    <br><small class="text-muted">- Derai-Derai Cemara (1949)
+
+</small>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="bio-penghargaan" class="form-label">Penghargaan(Opsional)</label>
+                                                    <textarea class="form-control" id="bio-penghargaan" rows="3"></textarea>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="bio-badge" class="form-label">Badge/Label</label>
+                                                    <input type="text" class="form-control" id="bio-badge">
+                                                    <small class="text-muted">Contoh: Sastrawan, Penyair, Pelopor Angkatan 45</small>
+                                                </div>
+
+                                                <div class="mb-3">
+                                                    <label for="bio-gambar" class="form-label">Upload Foto</label>
+                                                    <input class="form-control" type="file" id="bio-gambar" accept="image/*">
+                                                    <small class="text-muted">Max 2 MB • Format: JPG, PNG • Compress di <a href="https://tinypng.com" target="_blank" rel="noopener noreferrer">TinyPNG.com</a></small>
+                                                    <div class="progress mt-2 d-none" id="upload-progress-container">
+                                                        <div id="upload-progress-bar" class="progress-bar" role="progressbar" aria-label="Upload progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+                                                    </div>
+                                                </div>
+
+                                                <button type="submit" class="btn btn-primary w-100" id="submit-biografi">Simpan Biografi</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-7">
+                                    <div class="card my-4">
+                                        <div class="card-header">
+                                            <h5>Daftar Biografi Penulis</h5>
+                                        </div>
+
+                                        <div class="card-body">
+                                            <div id="daftar-biografi-container" class="list-group"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="resensi-tab-pane" role="tabpanel">
+                            <div class="row">
+                                <div class="col-lg-5">
+                                    <div class="card my-4">
+                                        <div class="card-header">
+                                            <h5>Tambah Resensi Baru</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <form id="form-resensi">
+                                                <div class="mb-3">
+                                                    <label for="resensi-judul" class="form-label">Judul Buku</label>
+                                                    <input type="text" class="form-control" id="resensi-judul" required>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-md-7 mb-3">
+                                                        <label for="resensi-penulis-nama" class="form-label">Nama Siswa</label>
+                                                        <input type="text" class="form-control" id="resensi-penulis-nama" required>
+                                                    </div>
+                                                    <div class="col-md-5 mb-3">
+                                                        <label for="resensi-penulis-kelas" class="form-label">Kelas</label>
+                                                        <input type="text" class="form-control" id="resensi-penulis-kelas" placeholder="9A, 8B, dll" required>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="resensi-penulis-buku" class="form-label">Penulis Buku</label>
+                                                        <input type="text" class="form-control" id="resensi-penulis-buku">
+                                                    </div>
+                                                    <div class="col-md-6 mb-3">
+                                                        <label for="resensi-penerbit" class="form-label">Penerbit</label>
+                                                        <input type="text" class="form-control" id="resensi-penerbit"">
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="resensi-tahun" class="form-label">Tahun Terbit</label>
+                                <input type="text" class="form-control" id="resensi-tahun" >
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="resensi-genre" class="form-label">Genre</label>
+                                <input type="text" class="form-control" id="resensi-genre" placeholder="Novel, Fiksi, dll">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="resensi-halaman" class="form-label">Jumlah Halaman</label>
+                                <input type="number" class="form-control" id="resensi-halaman" placeholder="300">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="resensi-deskripsi" class="form-label">Deskripsi/Ulasan Singkat</label>
+                            <textarea class="form-control" id="resensi-deskripsi" rows="3" required></textarea>
+                            <small class="text-muted">Deskripsi umum atau kesan pertama</small>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="resensi-sinopsis" class="form-label">Sinopsis</label>
+                            <textarea class="form-control" id="resensi-sinopsis" rows="4" ></textarea>
+                                                        <small class="text-muted">Rangkuman cerita buku (tanpa spoiler)</small>
+
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="resensi-kelebihan" class="form-label">Kelebihan Buku</label>
+                            <textarea class="form-control" id="resensi-kelebihan" rows="3" placeholder="Apa yang menarik dari buku ini?"></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="resensi-kekurangan" class="form-label">Kekurangan Buku</label>
+                            <textarea class="form-control" id="resensi-kekurangan" rows="3" placeholder="Apa yang kurang dari buku ini?"></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="resensi-kesimpulan" class="form-label">Kesimpulan</label>
+                            <textarea class="form-control" id="resensi-kesimpulan" rows="3" placeholder="Kesimpulan akhir tentang buku ini"></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="resensi-pesan" class="form-label">Pesan Moral</label>
+                            <textarea class="form-control" id="resensi-pesan" rows="2" placeholder="Pesan moral yang dapat diambil"></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="resensi-badge" class="form-label">Badge (Opsional)</label>
+                            <input type="text" class="form-control" id="resensi-badge" placeholder="Best Seller, Rekomendasi (pisahkan dengan koma)">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="resensi-gambar" class="form-label">Upload Cover Buku</label>
+                            <input class="form-control" type="file" id="resensi-gambar" accept="image/*">
+                            <small class="text-muted">Max 2 MB • Format: JPG, PNG • Compress di <a href="https://tinypng.com" target="_blank" rel="noopener noreferrer">TinyPNG.com</a></small>
+                            <div class="progress mt-2 d-none" id="resensi-progress-container">
+                                <div id="resensi-progress-bar" class="progress-bar" role="progressbar" aria-label="Upload progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100" id="submit-resensi">Simpan Resensi</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="card my-4">
+                <div class="card-header">
+                    <h5>Daftar Resensi Buku</h5>
+                </div>
+                <div class="card-body">
+                    <div id="daftar-resensi-container" class="list-group"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                        <div class="tab-pane fade" id="kutipan-tab-pane" role="tabpanel">
+                            <div class="row">
+                                <div class="col-lg-5">
+                                    <div class="card my-4">
+                                        <div class="card-header">
+                                            <h5>Tambah Kutipan Baru</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <form id="form-kutipan">
+                                                <div class="mb-3"><label for="kutipan-teks" class="form-label">Teks Kutipan</label><textarea class="form-control" id="kutipan-teks" rows="3" required></textarea></div>
+                                                <div class="mb-3"><label for="kutipan-sumber" class="form-label">Sumber</label><input type="text" class="form-control" id="kutipan-sumber" required></div><button type="submit" class="btn btn-primary
+                                                            w-100" id="submit-kutipan">Simpan Kutipan</button></form>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-lg-7">
+                                    <div class="card my-4">
+                                        <div class="card-header">
+                                            <h5>Daftar Kutipan</h5>
+                                        </div>
+                                        <div class="card-body">
+                                            <div id="daftar-kutipan-container" class="list-group"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="info-tab-pane" role="tabpanel">
+    <div class="row">
+        <div class="col-lg-5">
+            <div class="card my-4">
+                <div class="card-header">
+                    <h5>Tambah Info Sastra Baru</h5>
+                </div>
+                <div class="card-body">
+                    <form id="form-info">
+                        <div class="mb-3">
+                            <label for="info-judul" class="form-label">Judul Info</label>
+                            <input type="text" class="form-control" id="info-judul" required>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-7 mb-3">
+                                <label for="info-kategori" class="form-label">Kategori</label>
+                                <select class="form-select" id="info-kategori">
+                                    <option value="">Pilih kategori...</option>
+                                    <option value="Pengetahuan Sastra">Pengetahuan Sastra</option>
+                                    <option value="Sejarah Sastra">Sejarah Sastra</option>
+                                    <option value="Tips Menulis">Tips Menulis</option>
+                                    <option value="Apresiasi Sastra">Apresiasi Sastra</option>
+                                    <option value="Berita">Berita</option>
+                                    <option value="Lainnya">Lainnya</option>
+                                </select>
+                            </div>
+                            <div class="col-md-5 mb-3">
+                                <label for="info-era" class="form-label">Era (Opsional)</label>
+                                <input type="text" class="form-control" id="info-era" placeholder="Kemerdekaan, Modern, dll">
+                            </div>
+                        </div>
+                        
+                        
+                         <div class="mb-3">
+                            <label for="info-tokoh-utama" class="form-label">Tokoh/Tema Utama (Opsional)</label>
+                            <input type="text" class="form-control" id="info-tokoh-utama" placeholder="Nama tokoh utama dalam info ini">
+                           <small class="text-muted d-block mt-1">
+        <i class="bi bi-info-circle"></i> <strong>Kapan perlu diisi?</strong>
+    </small>
+    <small class="text-muted">
+        • Jika membahas sastrawan/tokoh tertentu<br>
+        • Jika membahas karya tokoh tertentu<br>
+        • Kosongkan untuk info umum (Tips Menulis, Jenis Majas, dll)
+    </small>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="info-deskripsi" class="form-label">Deskripsi</label>
+                            <textarea class="form-control" id="info-deskripsi" rows="8" required placeholder="Tulis deskripsi informasi sastra di sini..."></textarea>
+                            <small class="text-muted">Pisahkan paragraf dengan enter 2x</small>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="info-gambar" class="form-label">Upload Gambar (Opsional)
+                            </label>
+                            <input class="form-control" type="file" id="info-gambar" accept="image/*">
+                            <small class="text-muted d-block">Foto tokoh, cover buku, ilustrasi tema, atau infografis</small>
+                            <small class="text-muted">Max 2 MB • Format: JPG, PNG • Compress di <a href="https://tinypng.com" target="_blank" rel="noopener noreferrer">TinyPNG.com</a></small>
+                            <div class="progress mt-2 d-none" id="info-progress-container">
+                                <div id="info-progress-bar" class="progress-bar" role="progressbar" aria-label="Upload progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">0%</div>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100" id="submit-info">Simpan Info</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-7">
+            <div class="card my-4">
+                <div class="card-header">
+                    <h5>Daftar Info Sastra</h5>
+                </div>
+                <div class="card-body">
+                    <div id="daftar-info-container" class="list-group"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                        <div class="tab-pane fade" id="diskusi-tab-pane" role="tabpanel">
+                            <div class="card my-4">
+                                <div class="card-header">
+                                    <h5>Pojok Diskusi</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div id="daftar-diskusi-container" class="accordion"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="editKaryaModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Karya Siswa</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-edit-karya">
+                    <input type="hidden" id="edit-karya-id">
+
+                    <div class="mb-3">
+                        <label for="edit-karya-judul" class="form-label">Judul Karya</label>
+                        <input type="text" class="form-control" id="edit-karya-judul" required>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-7 mb-3">
+                            <label for="edit-karya-penulis" class="form-label">Nama Siswa</label>
+                            <input type="text" class="form-control" id="edit-karya-penulis" required>
+                        </div>
+                        <div class="col-md-5 mb-3">
+                            <label for="edit-karya-kelas" class="form-label">Kelas</label>
+                            <input type="text" class="form-control" id="edit-karya-kelas" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="edit-karya-tipe" class="form-label">Tipe Karya</label>
+                        <select class="form-select" id="edit-karya-tipe" required>
+                            <option value="Pantun">Pantun</option>
+                            <option value="Puisi">Puisi</option>
+                            <option value="Cerpen">Cerpen</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="edit-karya-teks" class="form-label">Isi Karya</label>
+                        <textarea class="form-control" id="edit-karya-teks" rows="6" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-primary" id="simpan-perubahan-karya">Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <div class="modal fade" id="editBiografiModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Biografi Penulis</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-edit-biografi">
+                    <input type="hidden" id="edit-bio-id">
+                    
+                    <div class="mb-3">
+                        <label for="edit-bio-nama" class="form-label">Nama Penulis</label>
+                        <input type="text" class="form-control" id="edit-bio-nama" required>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="edit-bio-lahir" class="form-label">Tahun Lahir</label>
+                            <input type="text" class="form-control" id="edit-bio-lahir">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="edit-bio-wafat" class="form-label">Tahun Wafat</label>
+                            <input type="text" class="form-control" id="edit-bio-wafat">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="edit-bio-era" class="form-label">Era</label>
+                            <input type="text" class="form-control" id="edit-bio-era">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="edit-bio-deskripsi-pendek" class="form-label">Deskripsi Pendek (Preview)</label>
+                        <textarea class="form-control" id="edit-bio-deskripsi-pendek" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="edit-bio-deskripsi" class="form-label">Biografi Lengkap</label>
+                        <textarea class="form-control" id="edit-bio-deskripsi" rows="6" required></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="edit-bio-karya" class="form-label">Karya-Karya Terkenal</label>
+                        <textarea class="form-control" id="edit-bio-karya" rows="4"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="edit-bio-penghargaan" class="form-label">Penghargaan</label>
+                        <textarea class="form-control" id="edit-bio-penghargaan" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="edit-bio-badge" class="form-label">Badge (pisahkan koma)</label>
+                        <input type="text" class="form-control" id="edit-bio-badge">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-primary" id="simpan-perubahan-biografi">Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <div class="modal fade" id="editResensiModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Resensi Buku</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-edit-resensi">
+                    <input type="hidden" id="edit-resensi-id">
+                    
+                    <div class="mb-3">
+                        <label for="edit-resensi-judul" class="form-label">Judul Buku</label>
+                        <input type="text" class="form-control" id="edit-resensi-judul" required>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-7 mb-3">
+                            <label for="edit-resensi-penulis-nama" class="form-label">Nama Siswa</label>
+                            <input type="text" class="form-control" id="edit-resensi-penulis-nama" required>
+                        </div>
+                        <div class="col-md-5 mb-3">
+                            <label for="edit-resensi-penulis-kelas" class="form-label">Kelas</label>
+                            <input type="text" class="form-control" id="edit-resensi-penulis-kelas" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="edit-resensi-penulis-buku" class="form-label">Penulis Buku</label>
+                            <input type="text" class="form-control" id="edit-resensi-penulis-buku">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="edit-resensi-penerbit" class="form-label">Penerbit</label>
+                            <input type="text" class="form-control" id="edit-resensi-penerbit">
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label for="edit-resensi-tahun" class="form-label">Tahun</label>
+                            <input type="text" class="form-control" id="edit-resensi-tahun">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="edit-resensi-genre" class="form-label">Genre</label>
+                            <input type="text" class="form-control" id="edit-resensi-genre">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label for="edit-resensi-halaman" class="form-label">Halaman</label>
+                            <input type="number" class="form-control" id="edit-resensi-halaman">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="edit-resensi-deskripsi" class="form-label">Deskripsi</label>
+                        <textarea class="form-control" id="edit-resensi-deskripsi" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="edit-resensi-sinopsis" class="form-label">Sinopsis</label>
+                        <textarea class="form-control" id="edit-resensi-sinopsis" rows="4"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="edit-resensi-kelebihan" class="form-label">Kelebihan</label>
+                        <textarea class="form-control" id="edit-resensi-kelebihan" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="edit-resensi-kekurangan" class="form-label">Kekurangan</label>
+                        <textarea class="form-control" id="edit-resensi-kekurangan" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="edit-resensi-kesimpulan" class="form-label">Kesimpulan</label>
+                        <textarea class="form-control" id="edit-resensi-kesimpulan" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="edit-resensi-pesan" class="form-label">Pesan Moral</label>
+                        <textarea class="form-control" id="edit-resensi-pesan" rows="2"></textarea>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="edit-resensi-badge" class="form-label">Badge</label>
+                        <input type="text" class="form-control" id="edit-resensi-badge">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-primary" id="simpan-perubahan-resensi">Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <div class="modal fade" id="editKutipanModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Kutipan</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-body">
+                    <form id="form-edit-kutipan">
+                        <input type="hidden" id="edit-kutipan-id">
+                        <div class="mb-3"><label for="edit-kutipan-teks" class="form-label">Teks Kutipan</label><textarea class="form-control" id="edit-kutipan-teks" rows="3" required></textarea></div>
+                        <div class="mb-3"><label for="edit-kutipan-sumber" class="form-label">Sumber</label><input type="text" class="form-control" id="edit-kutipan-sumber" required></div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                    <button type="button" class="btn btn-primary" id="simpan-perubahan-kutipan">Simpan Perubahan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="editInfoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Info Sastra</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="form-edit-info">
+                    <input type="hidden" id="edit-info-id">
+                    
+                    <div class="mb-3">
+                        <label for="edit-info-judul" class="form-label">Judul Info</label>
+                        <input type="text" class="form-control" id="edit-info-judul" required>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-7 mb-3">
+                            <label for="edit-info-kategori" class="form-label">Kategori</label>
+                            <select class="form-select" id="edit-info-kategori">
+                                <option value="">Pilih kategori...</option>
+                                <option value="Pengetahuan Sastra">Pengetahuan Sastra</option>
+                                <option value="Sejarah Sastra">Sejarah Sastra</option>
+                                <option value="Tips Menulis">Tips Menulis</option>
+                                <option value="Apresiasi Sastra">Apresiasi Sastra</option>
+                                <option value="Berita">Berita</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+                        <div class="col-md-5 mb-3">
+                            <label for="edit-info-era" class="form-label">Era</label>
+                            <input type="text" class="form-control" id="edit-info-era">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="edit-info-tokoh-utama" class="form-label">Tokoh Utama</label>
+                        <input type="text" class="form-control" id="edit-info-tokoh-utama">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="edit-info-deskripsi" class="form-label">Deskripsi</label>
+                        <textarea class="form-control" id="edit-info-deskripsi" rows="8" required></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-primary" id="simpan-perubahan-info">Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <div id="feedbackAlert" class="alert"></div>
+    <div id="modalHapus" class="modal-overlay">
+        <div class="modal-content-kustom">
+            <h4>Konfirmasi Hapus</h4>
+            <p>Apakah Anda yakin ingin menghapus data ini?<br>Tindakan ini tidak dapat dibatalkan.</p>
+            <div class="modal-buttons">
+                <button id="btnBatalHapus" class="btn-sekunder">Batal</button>
+                <button id="btnKonfirmasiHapus" class="btn-hapus">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const togglePasswordBtn = document.getElementById('toggle-password');
+            const passwordInput = document.getElementById('login-password');
+            
+            if (togglePasswordBtn && passwordInput) {
+                togglePasswordBtn.addEventListener('click', function() {
+                    const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                    passwordInput.setAttribute('type', type);
+                    
+                    const icon = this.querySelector('i');
+                    if (type === 'text') {
+                        icon.classList.remove('bi-eye-fill');
+                        icon.classList.add('bi-eye-slash-fill');
+                    } else {
+                        icon.classList.remove('bi-eye-slash-fill');
+                        icon.classList.add('bi-eye-fill');
+                    }
+                });
+            }
+            
+            const quickActionButtons = document.querySelectorAll('.quick-actions button[data-tab-target]');
+            
+            quickActionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetTabId = this.getAttribute('data-tab-target');
+                    const targetTab = document.getElementById(targetTabId);
+                    
+                    if (targetTab) {
+                        const tab = new bootstrap.Tab(targetTab);
+                        tab.show();
+                        
+                        const mobileTabId = targetTabId.replace('-desktop', '-mobile');
+                        const mobileTab = document.getElementById(mobileTabId);
+                        
+                        if (mobileTab) {
+                            const mobileTabInstance = new bootstrap.Tab(mobileTab);
+                            mobileTabInstance.show();
+                        }
+                    }
+                });
+            });
+            
+            const allTabs = document.querySelectorAll('#adminTabDesktop .nav-link, #adminTabMobile .nav-link');
+            allTabs.forEach(tab => {
+                tab.addEventListener('shown.bs.tab', function(e) {
+                    const clickedTabId = e.target.id;
+                    let counterpartTabId;
+                    
+                    if (clickedTabId.includes('-desktop')) {
+                        counterpartTabId = clickedTabId.replace('-desktop', '-mobile');
+                    } else if (clickedTabId.includes('-mobile')) {
+                        counterpartTabId = clickedTabId.replace('-mobile', '-desktop');
+                    }
+                    
+                    if (counterpartTabId) {
+                        const counterpartTab = document.getElementById(counterpartTabId);
+                        if (counterpartTab && !counterpartTab.classList.contains('active')) {
+                            const counterpartTabInstance = new bootstrap.Tab(counterpartTab);
+                            counterpartTabInstance.show();
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+    
+    <script type="module" src="assets/js/auth.js"></script>
+    <script type="module" src="assets/js/cms.js"></script>
+
+</body>
+
+</html>

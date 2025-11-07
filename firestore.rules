@@ -1,0 +1,61 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper function: Check if user is authenticated (logged in as admin)
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Karya Siswa - Publik bisa baca, hanya admin bisa tulis
+    match /karyaSiswa/{docId} {
+      allow read: if true;
+      allow write, delete: if isAuthenticated();
+    }
+    
+    // Biografi - Publik bisa baca, hanya admin bisa tulis
+    match /biografi/{docId} {
+      allow read: if true;
+      allow write, delete: if isAuthenticated();
+    }
+    
+    // Resensi - Publik bisa baca, hanya admin bisa tulis
+    match /resensi/{docId} {
+      allow read: if true;
+      allow write, delete: if isAuthenticated();
+    }
+    
+    // Kutipan - Publik bisa baca, hanya admin bisa tulis
+    match /kutipan/{docId} {
+      allow read: if true;
+      allow write, delete: if isAuthenticated();
+    }
+    
+    // Info Sastra - Publik bisa baca, hanya admin bisa tulis
+    match /infoSastra/{docId} {
+      allow read: if true;
+      allow write, delete: if isAuthenticated();
+    }
+    
+    // Diskusi - Publik bisa baca dan buat topik baru
+    match /diskusi/{topikId} {
+      allow read: if true;
+      allow create: if true; // Siswa bisa buat topik diskusi
+      allow update, delete: if isAuthenticated(); // Hanya admin bisa edit/hapus
+      
+      // Balasan diskusi - Publik bisa baca dan tulis balasan
+      match /balasan/{balasanId} {
+        allow read: if true;
+        allow create: if true; // Siswa bisa balas diskusi
+        allow update, delete: if isAuthenticated(); // Hanya admin bisa edit/hapus
+      }
+    }
+    
+    // Analytics - Publik bisa baca dan update visitor counter
+    match /analytics/{docId} {
+      allow read: if true;
+      allow write: if docId == 'visitorCount'; // Hanya visitor counter yang bisa diupdate publik
+    }
+  }
+}

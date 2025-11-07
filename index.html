@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Museum Sastra Digital - SMP Negeri 25 Surabaya</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Museum Sastra Digital SMP Negeri 25 Surabaya - Platform untuk mengeksplorasi karya siswa, biografi penulis Indonesia, resensi buku, kutipan inspiratif, dan diskusi sastra.">
+    <meta name="keywords" content="museum sastra, sastra digital, SMP 25 Surabaya, karya siswa, biografi penulis, resensi buku, kutipan inspiratif, sastra Indonesia, pendidikan sastra">
+    <meta name="author" content="SMP Negeri 25 Surabaya">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mading-digital-smp-25-surabaya.web.app/">
+    <meta property="og:title" content="Museum Sastra Digital - SMP Negeri 25 Surabaya">
+    <meta property="og:description" content="Platform digital untuk mengeksplorasi kekayaan sastra Indonesia - karya siswa, biografi penulis, resensi, dan diskusi sastra.">
+    <meta property="og:image" content="https://mading-digital-smp-25-surabaya.web.app/assets/images/logo-smpn25.png">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://mading-digital-smp-25-surabaya.web.app/">
+    <meta property="twitter:title" content="Museum Sastra Digital - SMP Negeri 25 Surabaya">
+    <meta property="twitter:description" content="Platform digital untuk mengeksplorasi kekayaan sastra Indonesia - karya siswa, biografi penulis, resensi, dan diskusi sastra.">
+    <meta property="twitter:image" content="https://mading-digital-smp-25-surabaya.web.app/assets/images/logo-smpn25.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/images/logo-smpn25.png">
+    
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+    <div id="feedbackAlert" class="alert"></div>
+    <div class="container">
+
+        <header class="main-header">
+            <img src="assets/images/logo-smpn25.png" alt="Logo SMPN 25 Surabaya" class="header-logo">
+            <div class="header-title">
+                <h1>🏛️ Museum Sastra Digital</h1>
+                <p>SMP Negeri 25 Surabaya - Menyelami Kekayaan Sastra Indonesia</p>
+            </div>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 Cari penulis, karya, atau info sastra...">
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showSection(event, 'karya-siswa')">💡 Karya Siswa</button>
+            <button class="nav-tab" onclick="showSection(event, 'biografi')">📚 Biografi Penulis</button>
+            <button class="nav-tab" onclick="showSection(event, 'resensi')">📖 Resensi Karya</button>
+            <button class="nav-tab" onclick="showSection(event, 'kutipan')">💭 Kutipan Inspiratif</button>
+            <button class="nav-tab" onclick="showSection(event, 'info')">ℹ️ Info Sastra</button>
+            <button class="nav-tab" onclick="showSection(event, 'diskusi')">💬 Pojok Diskusi</button>
+        </div>
+
+        <main class="content-wrapper">
+
+            <div id="karya-siswa" class="content-section active">
+                <div class="filter-controls" id="karya-filter-buttons">
+                    <button class="filter-btn active" onclick="filterKarya('Pantun')">Pantun</button>
+                    <button class="filter-btn" onclick="filterKarya('Puisi')">Puisi</button>
+                    <button class="filter-btn" onclick="filterKarya('Cerpen')">Cerpen</button>
+                </div>
+                <div class="cards-grid" id="karya-siswa-grid">
+                </div>
+            </div>
+
+            <div id="biografi" class="content-section">
+                <div class="cards-grid">
+                </div>
+            </div>
+
+            <div id="resensi" class="content-section">
+                <div class="cards-grid">
+                </div>
+            </div>
+
+            <div id="kutipan" class="content-section">
+                <div class="cards-grid">
+                </div>
+            </div>
+
+            <div id="info" class="content-section">
+                <div class="cards-grid">
+                </div>
+            </div>
+
+            <div id="diskusi" class="content-section">
+
+                <div id="diskusi-list-view" class="diskusi-view active">
+                    <div class="discussion-header">
+                        <h2>💬 Pojok Diskusi Sastra</h2>
+                        <button id="btn-tampilkan-form-topik" class="btn-buat-topik">
+                            + Buat Topik Baru
+                        </button>
+                    </div>
+                    <div id="diskusi-list-container" class="list-group">
+                        <p class="text-muted p-3">Memuat topik diskusi...</p>
+                    </div>
+                </div>
+
+                <div id="diskusi-form-view" class="diskusi-view">
+                    <div class="discussion-section">
+                        <h2>Buat Topik Diskusi Baru</h2>
+                        <div class="comment-form">
+                            <h3>Tulis Pendapatmu!</h3>
+
+                            <div class="form-row">
+                                <div class="form-col">
+                                    <input type="text" placeholder="Nama Kamu" id="formTopik-nama" required>
+                                </div>
+                                <div class="form-col">
+                                    <input type="text" placeholder="Kelas (contoh: 9A)" id="formTopik-kelas" required>
+                                </div>
+                            </div>
+                            <input type="text" placeholder="Judul Topik Diskusi" id="formTopik-judul" required>
+                            <textarea rows="5" placeholder="Tuliskan pertanyaan atau topik diskusimu..." id="formTopik-teks" required></textarea>
+                                                        <div class="button-group">
+    <button id="btn-batal-topik" class="btn-sekunder">Batal</button>
+    <button id="btn-submit-topik">Kirim Topik</button>
+</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="diskusi-detail-view" class="diskusi-view">
+                    <button id="btn-kembali-ke-list" class="btn-icon-round mb-3" title="Kembali ke Daftar Topik">
+                        <i class="bi bi-arrow-left"></i>
+                    </button>
+                    <div id="diskusi-detail-topik" class="discussion-post">
+                    </div>
+
+                    <h4>Balasan:</h4>
+                    <div id="diskusi-detail-balasan-list">
+                    </div>
+
+                    <div class="comment-form">
+                        <h3>Tulis Balasanmu</h3>
+
+                        <div class="form-row">
+                            <div class="form-col">
+                                <input type="text" placeholder="Nama Kamu" id="formBalasan-nama" required>
+                            </div>
+                            <div class="form-col">
+                                <input type="text" placeholder="Kelas (contoh: 9A)" id="formBalasan-kelas" required>
+                            </div>
+                        </div>
+                        <textarea rows="4" placeholder="Tuliskan balasanmu..." id="formBalasan-teks" required></textarea>
+                        <button id="btn-submit-balasan">Kirim Balasan</button>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+        <footer>
+            <p><strong>Museum Sastra Digital</strong></p>
+            <p>Program Asistensi Mengajar - SMP Negeri 25 Surabaya</p>
+            <p>Dikembangkan oleh Mahasiswa Pendidikan Bahasa dan Sastra Indonesia</p>
+            <p class="visitor-counter">
+                <i class="bi bi-eye"></i> Pengunjung: <span id="visitor-count">0</span>
+            </p>
+            <p class="copyright">© 2025 - Mari Menyelami Kekayaan Sastra Indonesia 📚</p>
+        </footer>
+    </div>
+
+    <script type="module" src="assets/js/main.js"></script>
+</body>
+
+</html>
